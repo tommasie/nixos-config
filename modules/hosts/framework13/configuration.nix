@@ -132,6 +132,9 @@
         # Python
         python3
         uv
+
+        claude-code
+        rtk
       ];
 
       nixpkgs.config.allowUnfree = true;
