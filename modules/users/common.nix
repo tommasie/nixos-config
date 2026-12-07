@@ -1,7 +1,7 @@
 { self, ... }:
 {
   flake.modules.homeManager.common =
-    { config, pkgs, ... }:
+    { pkgs, ... }:
     {
       imports = with self.modules.homeManager; [
         fish
