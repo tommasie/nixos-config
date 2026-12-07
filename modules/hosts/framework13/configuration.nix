@@ -1,9 +1,7 @@
-{ self, inputs, ... }:
+{ self, ... }:
 {
   flake.modules.nixos.fw13Configuration =
     {
-      config,
-      lib,
       pkgs,
       ...
     }:

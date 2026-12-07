@@ -1,0 +1,4 @@
+# Lints disabled for this repo. Everything else runs with defaults.
+# repeated_keys: the NixOS host config groups options into commented sections
+# (e.g. several `services.*` blocks), so merging them would hurt readability.
+disabled = [ "repeated_keys" ]
