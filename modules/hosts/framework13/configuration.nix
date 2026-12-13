@@ -25,7 +25,8 @@
         enableFastFlowLM = true;
         enableLemonade = true;
         enableROCm = false;
-        enableVulkan = false;
+        # Radeon 840M (gfx1150): llama.cpp on Vulkan is the iGPU path for Lemonade.
+        enableVulkan = true;
         enableImageGen = false;
 
         lemonade.user = "thomas";
