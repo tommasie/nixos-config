@@ -27,7 +27,7 @@
         enableROCm = false;
         # Radeon 840M (gfx1150): llama.cpp on Vulkan is the iGPU path for Lemonade.
         enableVulkan = true;
-        enableImageGen = false;
+        enableImageGen = true;
 
         lemonade.user = "thomas";
       };
@@ -121,7 +121,7 @@
         podman-compose
         age
         sops
-        ollama
+        ollama-vulkan
         vlc
         peazip
         file-roller
@@ -176,6 +176,14 @@
           dates = "weekly";
           options = "--delete-older-than 1w";
         };
+      };
+
+      # Ollama server on the Radeon 840M via Vulkan. OLLAMA_IGPU_ENABLE is needed
+      # because ollama drops integrated GPUs unless it is set.
+      services.ollama = {
+        enable = true;
+        package = pkgs.ollama-vulkan;
+        environmentVariables.OLLAMA_IGPU_ENABLE = "1";
       };
 
       ### Containers config
